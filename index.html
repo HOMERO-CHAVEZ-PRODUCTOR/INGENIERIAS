@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADUACIÓN | INGENIERÍAS UAEM 2027</title>
+
+    <!-- Tipografías: Great Vibes (caligrafía dorada), Cinzel & Cormorant Garamond (editorial serif), Montserrat (texto limpio) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta extraída del sobre verde esmeralda, tarjeta marmolada, sello de lacre y menú bronce */
+            --emerald-deep: #071A14;
+            --emerald-dark: #0C2920;
+            --emerald-mid: #164637;
+            --emerald-card: rgba(11, 37, 29, 0.90);
+
+            --gold-light: #E5C882;
+            --gold-main: #C59B48;
+            --gold-bronze: #9A7B4F;
+            --gold-dark: #6D5430;
+
+            --ivory: #F8F3E9;
+            --ivory-soft: #E8E0D2;
+            --ivory-card: rgba(248, 243, 233, 0.96);
+
+            --glass-border: rgba(197, 155, 72, 0.38);
+            --gold-gradient: linear-gradient(135deg, #B38738 0%, #E7CB86 45%, #C19442 75%, #8F6B2E 100%);
+            --bronze-menu-bg: linear-gradient(160deg, rgba(124, 96, 56, 0.94) 0%, rgba(92, 70, 40, 0.96) 100%);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- ARQUITECTURA BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ivory);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-color: var(--emerald-deep);
+        }
+
+        /* --- FONDO ESMERALDA TEXTURIZADO CON VETAS SUTILES --- */
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            /* Si deseas usar una foto de fondo propia, descomenta la siguiente línea y coloca el archivo en la misma carpeta: */
+            /* background-image: url('fondo.png'); */
+            background:
+                radial-gradient(ellipse at 18% 15%, rgba(30, 92, 72, 0.55) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(197, 155, 72, 0.14) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 50%, #133E30 0%, #0A241C 58%, #061611 100%);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Textura sutil tipo cartulina fina / lino */
+        .bg-texture {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            opacity: 0.08;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(248, 243, 233, 0.4) 0px,
+                    rgba(248, 243, 233, 0.4) 1px,
+                    transparent 1px,
+                    transparent 4px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(197, 155, 72, 0.25) 0px,
+                    rgba(197, 155, 72, 0.25) 1px,
+                    transparent 1px,
+                    transparent 6px
+                );
+        }
+
+        /* --- LÍNEAS VERTICALES DORADAS Y PARTÍCULAS SUTILES --- */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .gold-line {
+            position: absolute;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(229, 200, 130, 0.28), transparent);
+            animation: verticalDrift linear infinite;
+            opacity: 0;
+        }
+
+        .gl-1 { left: 8%; height: 260px; bottom: -280px; animation-duration: 24s; animation-delay: 0s; }
+        .gl-2 { left: 22%; height: 180px; bottom: -200px; animation-duration: 30s; animation-delay: 6s; }
+        .gl-3 { left: 78%; height: 220px; bottom: -240px; animation-duration: 26s; animation-delay: 3s; }
+        .gl-4 { left: 91%; height: 300px; bottom: -320px; animation-duration: 32s; animation-delay: 9s; }
+
+        @keyframes verticalDrift {
+            0% { transform: translateY(0); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(-135vh); opacity: 0; }
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        .font-serif {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* --- CONTENEDOR GENERAL --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 22px;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            margin-bottom: 120px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.9rem, 5vw, 2.7rem);
+            color: var(--gold-light);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 0 auto 48px;
+            max-width: 240px;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        }
+
+        .section-divider span {
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--gold-light);
+            transform: rotate(45deg);
+            display: block;
+        }
+
+        /* --- ANIMACIÓN AL HACER SCROLL --- */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-node.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes heroFade {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PORTADA: TARJETA MARMOLADA IVORY ENMARCADA EN ESMERALDA --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .invite-card {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            padding: 64px 40px 58px;
+            border-radius: 14px;
+            /* Efecto papel marmolado ivory con vetas doradas suaves */
+            background:
+                linear-gradient(128deg, transparent 22%, rgba(197, 155, 72, 0.14) 22.8%, transparent 23.6%),
+                linear-gradient(142deg, transparent 66%, rgba(154, 123, 79, 0.18) 66.6%, rgba(229, 200, 130, 0.12) 67.2%, transparent 68%),
+                linear-gradient(160deg, #FAF6EE 0%, #F1E9DC 55%, #E8DEC9 100%);
+            color: #163026;
+            border: 1px solid rgba(197, 155, 72, 0.65);
+            box-shadow:
+                0 28px 70px rgba(0, 0, 0, 0.55),
+                0 0 0 10px rgba(12, 41, 32, 0.65),
+                0 0 0 11px rgba(197, 155, 72, 0.35);
+            animation: heroFade 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .invite-card::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(154, 123, 79, 0.35);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .crest-svg {
+            width: 92px;
+            height: 74px;
+            margin: 0 auto 22px;
+            display: block;
+        }
+
+        .hero-kicker {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+            letter-spacing: 6px;
+            color: #1B3B2F;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .invite-card h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.6rem, 11vw, 5.8rem);
+            line-height: 1.08;
+            font-weight: 400;
+            color: #A97D30;
+            background: linear-gradient(135deg, #8F6823 0%, #C89B42 45%, #9B7128 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .hero-sub {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            letter-spacing: 6px;
+            color: #5C492B;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-date-preview {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.6rem, 5vw, 2.35rem);
+            letter-spacing: 6px;
+            color: #153429;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .hero-hour-preview {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 4px;
+            color: #4A3F2D;
+            margin-bottom: 24px;
+        }
+
+        .hero-venue-preview {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
+            color: #243A31;
+            text-transform: uppercase;
+            line-height: 1.7;
+        }
+
+        .hero-venue-preview strong {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            letter-spacing: 4px;
+            font-weight: 600;
+            color: #102B21;
+            margin-top: 6px;
+        }
+
+        .scroll-hint {
+            margin-top: 38px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 5px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            opacity: 0.85;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scroll-hint::after {
+            content: '';
+            width: 1px;
+            height: 44px;
+            background: linear-gradient(to bottom, var(--gold-light), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(0.7); opacity: 0.4; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* --- SELLO DE LACRE (RAMO DE OLIVO) --- */
+        .wax-seal {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 38px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 28%, #E0B572 0%, #BA8744 45%, #8C5E26 88%, #6D4518 100%);
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.5),
+                inset 0 2px 6px rgba(255, 236, 195, 0.55),
+                inset 0 -4px 10px rgba(74, 46, 14, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(90, 56, 18, 0.35);
+            box-shadow: inset 0 1px 3px rgba(255, 235, 190, 0.35);
+        }
+
+        .wax-seal svg {
+            width: 54px;
+            height: 54px;
+        }
+
+        /* --- FECHA, VESTIMENTA Y UBICACIÓN --- */
+        .date-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(14px, 4vw, 28px);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 7vw, 3.6rem);
+            color: var(--gold-light);
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+        }
+
+        .date-box span.num {
+            padding: 12px 22px;
+            background: var(--emerald-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .date-box span.sep {
+            color: var(--gold-bronze);
+            font-size: 1.2rem;
+        }
+
+        .card-panel {
+            background: var(--emerald-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 50px 36px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+        }
+
+        .location-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            letter-spacing: 5px;
+            color: var(--gold-light);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .location-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: var(--ivory);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .location-address {
+            font-size: 0.95rem;
+            color: var(--ivory-soft);
+            font-weight: 300;
+            max-width: 520px;
+            margin: 0 auto 28px;
+            line-height: 1.85;
+        }
+
+        .dress-pill {
+            display: inline-block;
+            padding: 8px 24px;
+            border-top: 1px solid rgba(197, 155, 72, 0.45);
+            border-bottom: 1px solid rgba(197, 155, 72, 0.45);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: var(--gold-light);
+            margin-bottom: 34px;
+            text-transform: uppercase;
+        }
+
+        .btn-elegant {
+            display: inline-block;
+            padding: 16px 46px;
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid var(--gold-main);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+        }
+
+        .btn-elegant:hover {
+            background: var(--gold-main);
+            color: var(--emerald-deep);
+            box-shadow: 0 8px 24px rgba(197, 155, 72, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* --- ITINERARIO (ALINEADO A LA IZQUIERDA, SIN LÍNEA SOBRE EL TEXTO) --- */
+        .timeline-grid {
+            position: relative;
+            max-width: 540px;
+            margin: 0 auto;
+            text-align: left;
+            padding-left: 28px;
+        }
+
+        .timeline-grid::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 0;
+            width: 1.5px;
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold-bronze), var(--gold-light));
+            opacity: 0.7;
+        }
+
+        .time-item {
+            position: relative;
+            margin-bottom: 38px;
+            padding-left: 30px;
+        }
+
+        .time-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .time-node {
+            width: 13px;
+            height: 13px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: -6px;
+            box-shadow: 0 0 0 5px var(--emerald-dark);
+        }
+
+        .time-content span.hour {
+            display: block;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            letter-spacing: 2.5px;
+            margin-bottom: 3px;
+        }
+
+        .time-content p.event {
+            color: var(--ivory);
+            font-weight: 400;
+            font-size: 1.02rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            line-height: 1.5;
+        }
+
+        .time-content small {
+            display: block;
+            color: var(--ivory-soft);
+            font-weight: 300;
+            font-size: 0.88rem;
+            letter-spacing: 0.6px;
+            margin-top: 2px;
+        }
+
+        /* --- MENÚ (INSPIRADO EN LA CAPTURA BRONCE CON "MENÚ" VERTICAL) --- */
+        .menu-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--bronze-menu-bg);
+            border: 1px solid rgba(229, 200, 130, 0.55);
+            border-radius: 18px;
+            padding: 60px 44px 56px 96px;
+            text-align: left;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+        }
+
+        .menu-watermark {
+            position: absolute;
+            left: -18px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(5.5rem, 15vw, 8.5rem);
+            font-weight: 600;
+            letter-spacing: 14px;
+            color: rgba(248, 243, 233, 0.14);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .menu-group {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 34px;
+        }
+
+        .menu-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .menu-group-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            color: var(--ivory);
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(248, 243, 233, 0.35);
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .dish {
+            margin-bottom: 22px;
+        }
+
+        .dish:last-child {
+            margin-bottom: 0;
+        }
+
+        .dish span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: var(--ivory);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .dish p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: #FBF7F0;
+            font-size: 1rem;
+            letter-spacing: 0.4px;
+            line-height: 1.75;
+        }
+
+        /* --- DETALLES Y RECOMENDACIONES --- */
+        .recs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .rec-card {
+            background: var(--emerald-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 34px 26px;
+            backdrop-filter: blur(8px);
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+            transition: var(--transition-smooth);
+        }
+
+        .rec-card:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        .rec-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            letter-spacing: 2.5px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .rec-card p {
+            font-size: 0.92rem;
+            font-weight: 300;
+            color: var(--ivory-soft);
+            line-height: 1.7;
+        }
+
+        /* --- BOTÓN DE MÚSICA --- */
+        #music-btn {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            z-index: 5000;
+            border: 1px solid var(--gold-main);
+            background: rgba(9, 30, 23, 0.92);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            transition: var(--transition-smooth);
+            color: var(--ivory);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        #music-btn:hover {
+            background: var(--gold-main);
+            color: var(--emerald-deep);
+            transform: scale(1.08);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 72px 20px 82px;
+            text-align: center;
+            border-top: 1px solid rgba(197, 155, 72, 0.28);
+            background: rgba(7, 24, 19, 0.85);
+            backdrop-filter: blur(6px);
+        }
+
+        footer .footer-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 8vw, 3.8rem);
+            color: var(--gold-light);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            font-family: 'Cinzel', serif;
+            color: var(--ivory-soft);
+            letter-spacing: 5px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            section { margin-bottom: 92px; }
+            .invite-card { padding: 48px 24px 44px; }
+            .card-panel { padding: 38px 24px; }
+            .menu-card { padding: 44px 26px 40px 26px; }
+            .menu-watermark {
+                font-size: 4.5rem;
+                left: auto;
+                right: -12px;
+                top: 22px;
+                transform: none;
+                opacity: 0.1;
+            }
+            .date-box span.num { padding: 10px 15px; }
+            .timeline-grid { padding-left: 20px; }
+            .time-item { padding-left: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FONDO ESMERALDA Y TEXTURA -->
+    <div class="bg-image"></div>
+    <div class="bg-texture"></div>
+    <div class="ambient-layer">
+        <div class="gold-line gl-1"></div>
+        <div class="gold-line gl-2"></div>
+        <div class="gold-line gl-3"></div>
+        <div class="gold-line gl-4"></div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="gradAudio" loop preload="auto" playsinline>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="gestionarMusica()" aria-label="Controlar música">🔇</button>
+
+    <div class="container">
+
+        <!-- PORTADA (ESTILO TARJETA MARMOLADA IVORY) -->
+        <header>
+            <div class="invite-card">
+                <!-- Escudo: Birrete y laureles dorados -->
+                <svg class="crest-svg" viewBox="0 0 120 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="crestGold" x1="0" y1="0" x2="120" y2="92" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9A7126"/>
+                            <stop offset="50%" stop-color="#D9B15A"/>
+                            <stop offset="100%" stop-color="#8C641F"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Birrete -->
+                    <polygon points="60,22 86,33 60,44 34,33" fill="url(#crestGold)"/>
+                    <path d="M44,39 L44,50 C44,54 51,58 60,58 C69,58 76,54 76,50 L76,39 L60,46 Z" fill="url(#crestGold)"/>
+                    <path d="M84,34 L84,50" stroke="url(#crestGold)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="84" cy="52" r="2.2" fill="url(#crestGold)"/>
+                    <!-- Rama izquierda de laurel -->
+                    <path d="M58,82 C36,78 21,62 19,39 C19,31 21,24 25,18" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+                    <g fill="url(#crestGold)">
+                        <ellipse cx="22" cy="27" rx="5.5" ry="2.2" transform="rotate(-55 22 27)"/>
+                        <ellipse cx="18" cy="36" rx="5.5" ry="2.2" transform="rotate(-70 18 36)"/>
+                        <ellipse cx="19" cy="46" rx="5.5" ry="2.2" transform="rotate(-85 19 46)"/>
+                        <ellipse cx="22" cy="56" rx="5.8" ry="2.3" transform="rotate(-108 22 56)"/>
+                        <ellipse cx="28" cy="65" rx="5.8" ry="2.3" transform="rotate(-128 28 65)"/>
+                        <ellipse cx="36" cy="73" rx="5.8" ry="2.3" transform="rotate(-145 36 73)"/>
+                        <ellipse cx="47" cy="79" rx="5.5" ry="2.2" transform="rotate(-160 47 79)"/>
+                    </g>
+                    <!-- Rama derecha de laurel -->
+                    <path d="M62,82 C84,78 99,62 101,39 C101,31 99,24 95,18" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round"/>
+                    <g fill="url(#crestGold)">
+                        <ellipse cx="98" cy="27" rx="5.5" ry="2.2" transform="rotate(55 98 27)"/>
+                        <ellipse cx="102" cy="36" rx="5.5" ry="2.2" transform="rotate(70 102 36)"/>
+                        <ellipse cx="101" cy="46" rx="5.5" ry="2.2" transform="rotate(85 101 46)"/>
+                        <ellipse cx="98" cy="56" rx="5.8" ry="2.3" transform="rotate(108 98 56)"/>
+                        <ellipse cx="92" cy="65" rx="5.8" ry="2.3" transform="rotate(128 92 65)"/>
+                        <ellipse cx="84" cy="73" rx="5.8" ry="2.3" transform="rotate(145 84 73)"/>
+                        <ellipse cx="73" cy="79" rx="5.5" ry="2.2" transform="rotate(160 73 79)"/>
+                    </g>
+                </svg>
+
+                <p class="hero-kicker">CENA DE GRADUACIÓN</p>
+                <h1>Ingenierías</h1>
+                <p class="hero-sub">UAEM · Generación 2027</p>
+
+                <div class="hero-date-preview">29 . 01 . 2027</div>
+                <!-- Nota: El programa PDF marca recepción 07:30 PM; la tarjeta física indica 20:00 HRS. Ajusta si deseas unificarlo -->
+                <div class="hero-hour-preview">19:30 HRS.</div>
+
+                <div class="hero-venue-preview">
+                    Que se llevará a cabo en la
+                    <strong>Hacienda El Coecillo</strong>
+                </div>
+            </div>
+
+            <div class="scroll-hint">Desliza</div>
+        </header>
+
+        <main>
+            <!-- FECHA, SELLO DE LACRE Y UBICACIÓN -->
+            <section class="reveal-node">
+                <!-- Sello de lacre bronce con rama de olivo -->
+                <div class="wax-seal" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 54 C31 41, 31 28, 33 12" stroke="#5A3912" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M31 45 C23 43, 18 39, 17 33 C23 33, 28 38, 31 45 Z" fill="#C99652" stroke="#5A3912" stroke-width="1.1"/>
+                        <path d="M32 42 C40 39, 45 34, 46 28 C40 29, 35 35, 32 42 Z" fill="#C99652" stroke="#5A3912" stroke-width="1.1"/>
+                        <path d="M31 33 C23 30, 19 25, 19 19 C25 20, 29 26, 31 33 Z" fill="#C99652" stroke="#5A3912" stroke-width="1.1"/>
+                        <path d="M32 28 C39 25, 43 20, 43 15 C38 16, 34 21, 32 28 Z" fill="#C99652" stroke="#5A3912" stroke-width="1.1"/>
+                        <path d="M32 18 C30 13, 31 8, 34 6 C36 9, 35 14, 32 18 Z" fill="#C99652" stroke="#5A3912" stroke-width="1.1"/>
+                        <circle cx="26" cy="46" r="1.8" fill="#6F4716"/>
+                        <circle cx="38" cy="34" r="1.8" fill="#6F4716"/>
+                    </svg>
+                </div>
+
+                <div class="date-box">
+                    <span class="num">29</span>
+                    <span class="sep">✦</span>
+                    <span class="num">01</span>
+                    <span class="sep">✦</span>
+                    <span class="num">27</span>
+                </div>
+
+                <div class="card-panel location-info">
+                    <h3>Recepción</h3>
+                    <p class="location-name">Hacienda El Coecillo</p>
+                    <p class="location-address">
+                        Hda. El Coecillo #137, Delegación Santa María Totoltepec,<br>
+                        Santa María Totoltepec, Méx.
+                    </p>
+                    <div class="dress-pill">Código de vestimenta: Formal</div>
+                    <br>
+                    <!-- Verifica el enlace de Google Maps antes de publicar -->
+                    <a href="https://maps.app.goo.gl/SRsryfGWXiWBjFKs5" target="_blank" rel="noopener noreferrer" class="btn-elegant">Ver Ubicación</a>
+                </div>
+            </section>
+
+            <!-- PROGRAMA / ITINERARIO -->
+            <section class="reveal-node">
+                <h2 class="section-title">Programa</h2>
+                <div class="section-divider"><span></span></div>
+
+                <div class="card-panel">
+                    <div class="timeline-grid">
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">07:30 PM</span>
+                                <p class="event">Recepción</p>
+                                <small>Música en vivo · Violín</small>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">08:30 PM</span>
+                                <p class="event">Cena</p>
+                                <small>Música en vivo · Saxofón</small>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">09:35 PM</span>
+                                <p class="event">Palabras</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">09:40 PM</span>
+                                <p class="event">Brindis</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">09:45 PM</span>
+                                <p class="event">Se abre pista</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">10:30 PM</span>
+                                <p class="event">Carrito de shots</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">11:30 PM</span>
+                                <p class="event">Tornafiesta</p>
+                                <small>Chilaquiles</small>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">12:00 AM – 02:30 AM</span>
+                                <p class="event">After</p>
+                                <small>Barra de bebidas</small>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">01:30 AM</span>
+                                <p class="event">Sorpresa animada</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">02:30 AM</span>
+                                <p class="event">Fin</p>
+                            </div>
+                        </div>
+
+                        <div class="time-item">
+                            <div class="time-node"></div>
+                            <div class="time-content">
+                                <span class="hour">02:30 AM – 03:30 AM</span>
+                                <p class="event">Desalojo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENÚ (ESTILO BRONCE DORADO) -->
+            <section class="reveal-node">
+                <h2 class="section-title">Menú</h2>
+                <div class="section-divider"><span></span></div>
+
+                <div class="menu-card">
+                    <div class="menu-watermark" aria-hidden="true">Menú</div>
+
+                    <div class="menu-group">
+                        <div class="menu-group-header">Menú Principal</div>
+
+                        <div class="dish">
+                            <span>Primer Tiempo:</span>
+                            <p>– Ensalada Santa Mónica</p>
+                        </div>
+
+                        <div class="dish">
+                            <span>Segundo Tiempo:</span>
+                            <p>– Crema 4 quesos</p>
+                        </div>
+
+                        <div class="dish">
+                            <span>Plato Fuerte:</span>
+                            <p>– Filete de res en salsa bordelesa</p>
+                        </div>
+
+                        <div class="dish">
+                            <span>Guarniciones:</span>
+                            <p>– Atadito de espárragos<br>– Papa souffle</p>
+                        </div>
+
+                        <div class="dish">
+                            <span>Postre:</span>
+                            <p>– Aria de mango</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-group">
+                        <div class="menu-group-header">Menú Vegetariano y Vegano</div>
+                        <div class="dish">
+                            <p>– Canelones con salsa de jitomate</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-group">
+                        <div class="menu-group-header">Menú Infantil</div>
+                        <div class="dish">
+                            <p>– Macarrones con queso<br>– Papas a la francesa<br>– Tiritas de milanesa</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DETALLES -->
+            <section class="reveal-node">
+                <h2 class="section-title">Detalles</h2>
+                <div class="section-divider"><span></span></div>
+
+                <div class="recs-grid">
+                    <div class="rec-card">
+                        <h4>Clima y Protección</h4>
+                        <p>Al ser enero, sugerimos llevar abrigo adecuado para las temperaturas nocturnas del lugar.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h4>Acceso Único</h4>
+                        <p>Considere que el recinto cuenta con un solo acceso habilitado para la entrada.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h4>Valet Parking</h4>
+                        <p>Servicio externo, con costo adicional por automóvil.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h4>Áreas de Fumar</h4>
+                        <p>El consumo de tabaco está restringido exclusivamente a las áreas exteriores.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h4>Menús Especiales</h4>
+                        <p>Si requiere menú vegetariano, vegano o por alergias, solicítelo al comité en la selección de mesas.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h4>Guardarropa</h4>
+                        <p>No se cuenta con servicio de guardarropa. El kit de graduado será entregado en la entrada.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-script">Ingenierías</div>
+            <p>UAEM · Graduación 2027</p>
+        </footer>
+    </div>
+
+    <script>
+        /* --- CONTROL DE MÚSICA --- */
+        const audio = document.getElementById('gradAudio');
+        const btn = document.getElementById('music-btn');
+
+        function gestionarMusica() {
+            if (audio.paused) {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => { btn.textContent = "🔊"; })
+                        .catch(() => { console.log("Interacción requerida para reproducir audio."); });
+                }
+            } else {
+                audio.pause();
+                btn.textContent = "🔇";
+            }
+        }
+
+        ['click', 'touchstart'].forEach(evt => {
+            document.body.addEventListener(evt, () => {
+                if (audio.paused) {
+                    audio.play()
+                        .then(() => { btn.textContent = "🔊"; })
+                        .catch(() => {});
+                }
+            }, { once: true });
+        });
+
+        /* --- APARICIÓN SUAVE AL DESPLAZAR --- */
+        const revealNodes = document.querySelectorAll('.reveal-node');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealNodes.forEach(node => observer.observe(node));
+        } else {
+            revealNodes.forEach(node => node.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>
